@@ -897,12 +897,12 @@ static int candidate_line(char *line, void *param)
  * with them for multilister().
  */
 
-void locations(char *filename, JsonNode *obj, JsonNode *arr, time_t s_lo, time_t s_hi, output_type otype, int limit, JsonNode *fields, char *username, char *device)
+int locations(char *filename, JsonNode *obj, JsonNode *arr, time_t s_lo, time_t s_hi, output_type otype, int limit, JsonNode *fields, char *username, char *device)
 {
 	struct jparam jarg;
 
 	if (obj == NULL || obj->tag != JSON_OBJECT)
-		return;
+		return (0);
 
 	jarg.obj	= obj;
 	jarg.locs	= arr;
@@ -916,9 +916,11 @@ void locations(char *filename, JsonNode *obj, JsonNode *arr, time_t s_lo, time_t
 
 	if (limit == 0) {
 		cat(filename, candidate_line, &jarg);
-	} else {
-		tac(filename, limit, candidate_line, &jarg);
+		return (0);
 	}
+
+	/* The number of locations read, so a caller can ask the next file for the rest */
+	return (tac(filename, limit, candidate_line, &jarg));
 }
 
 

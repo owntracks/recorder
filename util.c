@@ -455,7 +455,8 @@ int cat(char *filename, int (*func)(char *, void *), void *param)
  * func() on each line. The user-supplied func() is passed the line and
  * an argument. If func returns 1, the line is considered "printed"; if
  * 0 is returned it is ignored, and if -2 is returned, tac stops reading
- * the file and returns.
+ * the file and returns. Returns the number of lines printed, or -1 if the
+ * file cannot be opened.
  */
 
 int tac(char *filename, long lines, int (*func)(char *, void *), void *param)
@@ -463,7 +464,7 @@ int tac(char *filename, long lines, int (*func)(char *, void *), void *param)
 	FILE *fp;
 	long file_len;
 	char buf[LINESIZE], *bp;
-	int rc;
+	int rc, printed = 0;
 
 	if ((fp = fopen(filename, "r")) == NULL) {
 		fprintf(stderr, "failed to open file \'%s\'\n", filename);
@@ -478,6 +479,7 @@ int tac(char *filename, long lines, int (*func)(char *, void *), void *param)
 				*bp = 0;
 			rc = func(buf, param);
 			if (rc == 1) {
+				printed++;
 				if (--lines <= 0)
 					break;
 			}
@@ -486,7 +488,7 @@ int tac(char *filename, long lines, int (*func)(char *, void *), void *param)
 		}
 	}
 	fclose(fp);
-	return (0);
+	return (printed);
 }
 
 static void ut_lower(UT_string *us)

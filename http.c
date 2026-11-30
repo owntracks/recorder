@@ -784,9 +784,10 @@ static JsonNode *viewdata(struct mg_connection *conn, JsonNode *view, int limit)
 		if ((arr = json_find_member(json, "results")) != NULL) {
 			JsonNode *f;
 			json_foreach(f, arr) {
-				locations(f->string_, obj, locs, s_lo, s_hi, JSON, limit, NULL, NULL, NULL);
+				int n = locations(f->string_, obj, locs, s_lo, s_hi, JSON, limit ? limit - i_have : 0, NULL, NULL, NULL);
 				if (limit) {
-					i_have += limit;
+					if (n > 0)
+						i_have += n;
 					if (i_have >= limit) {
 						JsonNode *o, *c = json_mkobject();
 						append_card_to_object(c, ju->string_, jd->string_);
@@ -1172,9 +1173,10 @@ static int dispatch(struct mg_connection *conn, const char *uri)
 			if ((arr = json_find_member(json, "results")) != NULL) {
 				JsonNode *f;
                                 json_foreach(f, arr) {
-                                        locations(f->string_, obj, locs, s_lo, s_hi, otype, limit, fields, NULL, NULL);
+                                        int n = locations(f->string_, obj, locs, s_lo, s_hi, otype, limit ? limit - i_have : 0, fields, NULL, NULL);
 					if (limit) {
-						i_have += limit;
+						if (n > 0)
+							i_have += n;
 						if (i_have >= limit)
 							break;
 					}
