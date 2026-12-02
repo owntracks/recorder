@@ -733,9 +733,9 @@ static JsonNode *line_to_location(char *line)
 	 */
 
 #ifdef WITH_TZ
-	if ((j = json_find_member(o, "tzname")) != NULL) {
-		tzname = j->string_;
-		json_append_member(o, "isolocal", json_mkstring(isolocal(tst, tzname)));
+	if (((j = json_find_member(o, "tzname")) != NULL) && (j->tag == JSON_STRING)) {
+			tzname = j->string_;
+			json_append_member(o, "isolocal", json_mkstring(isolocal(tst, tzname)));
 	} else {
 		/* if tzname is not in the object, i.e. it wasn't originally
 		 * obtained during geo lookup and cached, then look it up

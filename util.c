@@ -82,7 +82,8 @@ const char *isolocal(long tst, char *tzname)
 	 */
 	if (strcmp(last_timezone, tzname) != 0) {
 		// fprintf(stderr, "isolocal: %s -> %s\n", last_timezone, tzname);
-		strcpy(last_timezone, tzname);
+		strncpy(last_timezone, tzname, sizeof(last_timezone));
+		last_timezone[sizeof(last_timezone) - 1] = 0;
 		setenv("TZ", tzname, 1);
 	}
 
