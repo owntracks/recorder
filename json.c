@@ -1231,7 +1231,18 @@ static void emit_number(SB *out, double num)
 	 * like 0.3 -> 0.299999999999999988898 .
 	 */
 	char buf[64];
-	sprintf(buf, "%.16g", num);
+	int prec;
+
+	/*
+	 * Use the fewest significant digits (15 to 17) which read back
+	 * as the very same double, so that 77032.6 is emitted as
+	 * 77032.6 and not as 77032.60000000001 .
+	 */
+	for (prec = 15; prec <= 17; prec++) {
+		snprintf(buf, sizeof(buf), "%.*g", prec, num);
+		if (strtod(buf, NULL) == num)
+			break;
+	}
 	
 	if (number_is_valid(buf))
 		sb_puts(out, buf);
