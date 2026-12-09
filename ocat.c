@@ -413,9 +413,10 @@ int main(int argc, char **argv)
 			if ((arr = json_find_member(json, "results")) != NULL) { // get array
 				json_foreach(f, arr) {
 					// locations(f->string_, obj, locs, s_lo, s_hi, otype, limit, fields, username, device);
-					locations(f->string_, obj, locs, s_lo, s_hi, otype, limit, fields, NULL, NULL);
+					int n = locations(f->string_, obj, locs, s_lo, s_hi, otype, limit ? limit - i_have : 0, fields, NULL, NULL);
 					if (limit) {
-						i_have += limit;
+						if (n > 0)
+							i_have += n;
 						if (i_have >= limit)
 							break;
 					}
