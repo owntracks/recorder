@@ -17,3 +17,4 @@ kick*.sh
 /debian/*\.substvars
 /debian/files
 _*
+tests/json-number
