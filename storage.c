@@ -813,6 +813,10 @@ static int candidate_line(char *line, void *param)
 	} else if (limit > 0 && otype == RAW) {
 		printf("%s\n", line);
 		return (1); /* make it 'count' or tac() will not decrement line counter and continue until EOF */
+	} else if (limit > 0 && otype == RAWPAYLOAD) {
+		if ((bp = strchr(line, '{')) != NULL)
+			printf("%s\n", bp);
+		return (1);
 	} else if (limit > 0) {
 		/* reading backwards; check time */
 
