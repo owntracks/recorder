@@ -323,6 +323,8 @@ static void send_last(struct mg_connection *conn)
 				json_copy_element_to_object(o, "lon", f);
 			}
 
+			if ((f = json_find_member(one, "acc")) != NULL)
+				json_copy_element_to_object(o, "acc", f);
 			if ((f = json_find_member(one, "tst")) != NULL)
 				json_copy_element_to_object(o, "tst", f);
 			if ((f = json_find_member(one, "tid")) != NULL)
