@@ -75,6 +75,7 @@ ZD_EXPORT ZoneDetectResult *ZDLookup(const ZoneDetect *library, float lat, float
 ZD_EXPORT void              ZDFreeResults(ZoneDetectResult *results);
 
 ZD_EXPORT const char *ZDGetNotice(const ZoneDetect *library);
+ZD_EXPORT void ZDGetCell(const ZoneDetect *library, float lat, float lon, int32_t *latCell, int32_t *lonCell);
 ZD_EXPORT uint8_t     ZDGetTableType(const ZoneDetect *library);
 ZD_EXPORT const char *ZDLookupResultToString(ZDLookupResult result);
 

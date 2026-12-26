@@ -46,6 +46,7 @@ static struct gcache *gc = NULL;
 
 #ifdef WITH_TZ
 # include "zonedetect.h"
+# include "tzcache.h"
 ZoneDetect *zdb = NULL;
 #endif
 
@@ -202,13 +203,11 @@ static void tz_info(JsonNode *json, double lat, double lon, time_t tst)
 {
 	// olog(LOG_DEBUG, "tz_info for (%lf, %lf)", lat, lon);
 	if (zdb) {
-		char *tz_str = ZDHelperSimpleLookupString(zdb, lat, lon);
+		const char *tz_str = tzcache_lookup(zdb, lat, lon);
 
 		if (tz_str) {
 			json_append_member(json, "tzname", json_mkstring(tz_str));
 			json_append_member(json, "isolocal", json_mkstring(isolocal(tst, tz_str)));
-
-			ZDHelperSimpleLookupStringFree(tz_str);
 		}
 	}
 }
@@ -739,9 +738,7 @@ static JsonNode *line_to_location(char *line)
 	} else {
 		/* if tzname is not in the object, i.e. it wasn't originally
 		 * obtained during geo lookup and cached, then look it up
-		 * in the binary zonedetect database now. Note that this will
-		 * add quite a substantial amount of time to producing API
-		 * results. We might need to make this run-time configurable.
+		 * in the binary zonedetect database now.
 		 */
 		tz_info(o, lat, lon, tst);
 	}

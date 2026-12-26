@@ -69,7 +69,7 @@ const char *disptime(time_t t) {
 }
 
 #ifdef WITH_TZ
-const char *isolocal(long tst, char *tzname)
+const char *isolocal(long tst, const char *tzname)
 {
 	static char last_timezone[BUFSIZ] = "UTC";
         static char local[128];

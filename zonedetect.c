@@ -914,6 +914,13 @@ fail:
     return NULL;
 }
 
+/* Positions are rounded to the resolution of the database, so all positions with the same cell have the same result */
+void ZDGetCell(const ZoneDetect *library, float lat, float lon, int32_t *latCell, int32_t *lonCell)
+{
+    *latCell = ZDFloatToFixedPoint(lat, 90, library->precision);
+    *lonCell = ZDFloatToFixedPoint(lon, 180, library->precision);
+}
+
 ZoneDetectResult *ZDLookup(const ZoneDetect *library, float lat, float lon, float *safezone)
 {
     const int32_t latFixedPoint = ZDFloatToFixedPoint(lat, 90, library->precision);
