@@ -967,7 +967,9 @@ ZoneDetectResult *ZDLookup(const ZoneDetect *library, float lat, float lon, floa
 
                         numResults++;
                     } else {
-                        break;
+                        /* Incomplete results may name another zone */
+                        free(results);
+                        return NULL;
                     }
                 }
             }
