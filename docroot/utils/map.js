@@ -116,7 +116,7 @@ export function generatePopupHTML(
   html += "<span class='misc'>";
   const misc = [];
 
-  misc.push(`acc: ${ acc === undefined ? "?" : `${acc} m` }`);
+  misc.push(escapeHTML `acc: ${ acc === undefined ? "?" : `${acc} m` }`);
 
   if(vel !== undefined) misc.push(escapeHTML `vel: ${vel} km/h`);
   if(batt !== undefined) misc.push(escapeHTML `batt: ${batt}%`);
