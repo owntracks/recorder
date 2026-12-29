@@ -82,8 +82,8 @@ endif
 ifeq ($(WITH_TZ),yes)
 	CFLAGS += -DWITH_TZ
 	CFLAGS += -DTZDATADB=\"$(TZDATADB)\"
-	OTR_EXTRA_OBJS += zonedetect.o
-	OCAT_EXTRA_OBJS += zonedetect.o
+	OTR_EXTRA_OBJS += zonedetect.o tzcache.o
+	OCAT_EXTRA_OBJS += zonedetect.o tzcache.o
 endif
 
 ifeq ($(LIBLM),yes)
@@ -129,23 +129,28 @@ http.o: http.c mongoose.h util.h http.h storage.h version.h hooks.h config.mk Ma
 util.o: util.c util.h
 mongoose.o: mongoose.c mongoose.h
 ocat.o: ocat.c storage.h util.h version.h config.mk Makefile
-storage.o: storage.c storage.h util.h gcache.h listsort.h zonedetect.c
+storage.o: storage.c storage.h util.h gcache.h listsort.h zonedetect.c tzcache.h
 hooks.o: hooks.c udata.h hooks.h util.h version.h gcache.h
 listsort.o: listsort.c listsort.h
 zonedetect.o: zonedetect.c zonedetect.h
+tzcache.o: tzcache.c tzcache.h zonedetect.h
 fences.o: fences.c fences.h util.h json.h udata.h gcache.h hooks.h
 
 
-check: tests/json-number
+check: tests/json-number tests/tzcache
 	tests/json-number
+	tests/tzcache
 
 tests/json-number: tests/json-number.c json.c json.h config.mk Makefile
 	$(CC) $(CFLAGS) $(LDFLAGS) -I. -o $@ tests/json-number.c json.c
 
+tests/tzcache: tests/tzcache.c tzcache.c tzcache.h zonedetect.c zonedetect.h config.mk Makefile
+	$(CC) $(CFLAGS) $(LDFLAGS) -I. -o $@ tests/tzcache.c zonedetect.c -lm
+
 clean:
 	rm -f *.o
 clobber: clean
-	rm -f ot-recorder ocat tests/json-number
+	rm -f ot-recorder ocat tests/json-number tests/tzcache
 
 install: ot-recorder ocat
 	mkdir -p $(DESTDIR)$(INSTALLDIR)/bin
