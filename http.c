@@ -216,7 +216,7 @@ void http_ws_push_json(struct mg_server *server, JsonNode *obj)
 			d = field(c, "device");
 
 			if (u) {
-				if ((j = json_find_member(obj, "user")) != NULL) {
+				if ((j = json_find_member(obj, "user")) != NULL && j->tag == JSON_STRING) {
 					if (strcasecmp(u, j->string_) != 0) {
 						fprintf(stderr, "not for %s; skip\n", u);
 						free(u);
@@ -225,7 +225,7 @@ void http_ws_push_json(struct mg_server *server, JsonNode *obj)
 				}
 
 				if (d) {
-					if ((j = json_find_member(obj, "device")) != NULL) {
+					if ((j = json_find_member(obj, "device")) != NULL && j->tag == JSON_STRING) {
 						if (strcasecmp(d, j->string_) != 0) {
 							fprintf(stderr, "not for %s/%s; skip\n", u, d);
 							free(u);
