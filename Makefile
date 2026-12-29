@@ -136,16 +136,20 @@ zonedetect.o: zonedetect.c zonedetect.h
 fences.o: fences.c fences.h util.h json.h udata.h gcache.h hooks.h
 
 
-check: tests/json-number
+check: tests/json-number tests/mongoose-range
 	tests/json-number
+	tests/mongoose-range
 
 tests/json-number: tests/json-number.c json.c json.h config.mk Makefile
 	$(CC) $(CFLAGS) $(LDFLAGS) -I. -o $@ tests/json-number.c json.c
 
+tests/mongoose-range: tests/mongoose-range.c mongoose.c mongoose.h config.mk Makefile
+	$(CC) $(CFLAGS) $(LDFLAGS) -I. -o $@ tests/mongoose-range.c mongoose.c
+
 clean:
 	rm -f *.o
 clobber: clean
-	rm -f ot-recorder ocat tests/json-number
+	rm -f ot-recorder ocat tests/json-number tests/mongoose-range
 
 install: ot-recorder ocat
 	mkdir -p $(DESTDIR)$(INSTALLDIR)/bin
