@@ -801,9 +801,9 @@ static JsonNode *viewdata(struct mg_connection *conn, JsonNode *view, int limit)
 							face = json_find_member(c, "face");
 							name = json_find_member(c, "name");
 
-							if (face)
+							if (face && face->tag == JSON_STRING)
 								json_append_member(o, "face", json_mkstring(face->string_));
-							if (name)
+							if (name && name->tag == JSON_STRING)
 								json_append_member(o, "name", json_mkstring(name->string_));
 							// puts(json_stringify(o, " "));
 						}
