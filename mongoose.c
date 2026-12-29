@@ -3420,9 +3420,9 @@ static void open_file_endpoint(struct connection *conn, const char *path,
   r1 = r2 = 0;
   hdr = mg_get_header(&conn->mg_conn, "Range");
   if (hdr != NULL && (n = parse_range_header(hdr, &r1, &r2)) > 0 &&
-      r1 >= 0 && r2 >= 0) {
+      r1 >= 0 && r1 < conn->cl && (n == 1 || r2 >= r1)) {
     conn->mg_conn.status_code = 206;
-    conn->cl = n == 2 ? (r2 > conn->cl ? conn->cl : r2) - r1 + 1: conn->cl - r1;
+    conn->cl = (n == 2 && r2 < conn->cl) ? r2 - r1 + 1 : conn->cl - r1;
     mg_snprintf(range, sizeof(range), "Content-Range: bytes "
                 "%" INT64_FMT "-%" INT64_FMT "/%" INT64_FMT "\r\n",
                 r1, r1 + conn->cl - 1, (int64_t) st->st_size);
