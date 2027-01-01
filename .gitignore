@@ -18,3 +18,4 @@ kick*.sh
 /debian/files
 _*
 tests/json-number
+tests/linestring

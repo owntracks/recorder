@@ -136,16 +136,20 @@ zonedetect.o: zonedetect.c zonedetect.h
 fences.o: fences.c fences.h util.h json.h udata.h gcache.h hooks.h
 
 
-check: tests/json-number
+check: tests/json-number tests/linestring
 	tests/json-number
+	tests/linestring
 
 tests/json-number: tests/json-number.c json.c json.h config.mk Makefile
 	$(CC) $(CFLAGS) $(LDFLAGS) -I. -o $@ tests/json-number.c json.c
 
+tests/linestring: tests/linestring.c $(OTR_OBJS) $(OCAT_EXTRA_OBJS)
+	$(CC) $(CFLAGS) $(LDFLAGS) -I. -o $@ tests/linestring.c $(OTR_OBJS) $(OCAT_EXTRA_OBJS) $(LIBS)
+
 clean:
 	rm -f *.o
 clobber: clean
-	rm -f ot-recorder ocat tests/json-number
+	rm -f ot-recorder ocat tests/json-number tests/linestring
 
 install: ot-recorder ocat
 	mkdir -p $(DESTDIR)$(INSTALLDIR)/bin
