@@ -1104,13 +1104,14 @@ JsonNode *geo_linestring(JsonNode *location_array)
 
 	JsonNode *c, *coords = json_mkarray();
 
-	sorted = listsort(json_first_child(location_array), 0, 0);
-	if (sorted && sorted->parent)
-		sorted = sorted->parent;
-	else
-		sorted = location_array;
+	/* listsort() returns the new first element */
+	if ((sorted = listsort(json_first_child(location_array), 0, 1)) != NULL) {
+		location_array->children.head = sorted;
+		json_foreach(c, location_array)
+			location_array->children.tail = c;
+	}
 
-	json_foreach(c, sorted) {
+	json_foreach(c, location_array) {
 		JsonNode *lat, *lon;
 
 		if (((lat = json_find_member(c, "lat")) != NULL) &&
